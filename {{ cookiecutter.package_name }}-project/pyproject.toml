@@ -77,7 +77,7 @@ mise = [
 
 [project.urls]
 Homepage = "https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.package_name }}-project"
-Documentation = "https://{{ cookiecutter.package_name | slugify }}.{{ cookiecutter.kb_domain }}/"
+Documentation = "https://{{ cookiecutter.kb_subdomain }}.{{ cookiecutter.kb_domain }}/"
 Repository = "https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.package_name }}-project"
 Issues = "https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.package_name }}-project/issues"
 Changelog = "https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.package_name }}-project/blob/main/release-history.rst"

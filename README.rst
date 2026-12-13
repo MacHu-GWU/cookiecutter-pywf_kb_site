@@ -45,35 +45,37 @@ To use a specific released version (see the `full list of releases <https://gith
 
     cookiecutter https://github.com/MacHu-GWU/cookiecutter-pywf_kb_site --checkout tags/${version}
 
-For example, to use ``1.0.0``, the latest version:
+For example, to use ``1.1.0``, the latest version:
 
 .. code-block:: bash
 
-    cookiecutter https://github.com/MacHu-GWU/cookiecutter-pywf_kb_site --checkout tags/1.0.0
+    cookiecutter https://github.com/MacHu-GWU/cookiecutter-pywf_kb_site --checkout tags/1.1.0
 
 You'll then be prompted to provide the following information (defaults in parentheses):
 
 .. code-block:: bash
 
-    [1/15] Your Python package name, in snake case (e.g. my_package) (your_package_name): your_package_name
-    [2/15] Your GitHub username, the owner of the new repo (your_github_username): your_github_username
-    [3/15] Pick a license, as an SPDX expression for pyproject.toml, see https://choosealicense.com/ for details
+    [1/17] Your Python package name, in snake case (e.g. my_package) (your_package_name): your_package_name
+    [2/17] Your GitHub username, the owner of the new repo (your_github_username): your_github_username
+    [3/17] Pick a license, as an SPDX expression for pyproject.toml, see https://choosealicense.com/ for details
       1 - MIT
       2 - AGPL-3.0-or-later
       3 - LicenseRef-Proprietary
       Choose from [1/2/3] (1): 1
-    [4/15] Author name for pyproject.toml (Firstname Lastname): Firstname Lastname
-    [5/15] Author email for pyproject.toml (firstname.lastname@email.com): firstname.lastname@email.com
-    [6/15] Semantic Version, in {major}.{minor}.{micro} (e.g. 0.1.1) (0.1.1): 0.1.1
-    [7/15] Python version for local development, in {major}.{minor} (e.g. 3.12) (3.12): 3.12
-    [8/15] Title of the knowledge base site (sidebar, browser tab, home page H1) (My Knowledge Base): My Knowledge Base
-    [9/15] Domain of the knowledge base site, a zone in your Cloudflare account; the site is https://<package-name-slug>.<kb_domain>. Keep pages.dev for no custom domain (pages.dev): pages.dev
-    [10/15] Local port of `mise run view-doc`, a different one for each site (e.g. 47231) (47231): 47231
-    [11/15] GitHub token field. Read https://github.com/MacHu-GWU/home_secret_toml-project to learn how to set up your tokens using home_secret.toml (your_github_token_field): your_github_token_field
-    [12/15] Codecov.io token field. Read https://github.com/MacHu-GWU/home_secret_toml-project to learn how to set up your tokens using home_secret.toml (your_codecov_token_field): your_codecov_token_field
-    [13/15] PyPI token field. Read https://github.com/MacHu-GWU/home_secret_toml-project to learn how to set up your tokens using home_secret.toml (your_pypi_token_field): your_pypi_token_field
-    [14/15] Cloudflare account ID field. Read https://github.com/MacHu-GWU/home_secret_toml-project to learn how to set up your tokens using home_secret.toml (your_cloudflare_account_id_field): your_cloudflare_account_id_field
-    [15/15] Cloudflare API token field (permission: Cloudflare Pages Edit). Read https://github.com/MacHu-GWU/home_secret_toml-project to learn how to set up your tokens using home_secret.toml (your_cloudflare_pages_upload_token_field): your_cloudflare_pages_upload_token_field
+    [4/17] Author name for pyproject.toml (Firstname Lastname): Firstname Lastname
+    [5/17] Author email for pyproject.toml (firstname.lastname@email.com): firstname.lastname@email.com
+    [6/17] Semantic Version, in {major}.{minor}.{micro} (e.g. 0.1.1) (0.1.1): 0.1.1
+    [7/17] Python version for local development, in {major}.{minor} (e.g. 3.12) (3.12): 3.12
+    [8/17] Title of the knowledge base site (sidebar, browser tab, home page H1) (My Knowledge Base): My Knowledge Base
+    [9/17] Root domain of the knowledge base site: a zone in your Cloudflare account such as example.com, NOT the full site address (the subdomain comes next). Keep pages.dev for no custom domain (pages.dev): pages.dev
+    [10/17] Subdomain of the knowledge base site: the site is https://<kb_subdomain>.<kb_domain> ({{ cookiecutter.package_name | slugify }}): {{ cookiecutter.package_name | slugify }}
+    [11/17] Cloudflare Pages project name (lowercase letters, digits and hyphens; with pages.dev it must equal kb_subdomain) ({% if cookiecutter.kb_domain == 'pages.dev' %}{{ cookiecutter.kb_subdomain }}{% else %}{{ cookiecutter.kb_domain | replace('.', '-') }}-{{ cookiecutter.kb_subdomain }}{% endif %}): {% if cookiecutter.kb_domain == 'pages.dev' %}{{ cookiecutter.kb_subdomain }}{% else %}{{ cookiecutter.kb_domain | replace('.', '-') }}-{{ cookiecutter.kb_subdomain }}{% endif %}
+    [12/17] Local port of `mise run view-doc`, a different one for each site (e.g. 47231) (47231): 47231
+    [13/17] GitHub token field. Read https://github.com/MacHu-GWU/home_secret_toml-project to learn how to set up your tokens using home_secret.toml (your_github_token_field): your_github_token_field
+    [14/17] Codecov.io token field. Read https://github.com/MacHu-GWU/home_secret_toml-project to learn how to set up your tokens using home_secret.toml (your_codecov_token_field): your_codecov_token_field
+    [15/17] PyPI token field. Read https://github.com/MacHu-GWU/home_secret_toml-project to learn how to set up your tokens using home_secret.toml (your_pypi_token_field): your_pypi_token_field
+    [16/17] Cloudflare account ID field. Read https://github.com/MacHu-GWU/home_secret_toml-project to learn how to set up your tokens using home_secret.toml (your_cloudflare_account_id_field): your_cloudflare_account_id_field
+    [17/17] Cloudflare API token field (permission: Cloudflare Pages Edit). Read https://github.com/MacHu-GWU/home_secret_toml-project to learn how to set up your tokens using home_secret.toml (your_cloudflare_pages_upload_token_field): your_cloudflare_pages_upload_token_field
 
 This will generate a repository structure similar to `cookiecutter_pywf_kb_site_demo-project <https://github.com/MacHu-GWU/cookiecutter_pywf_kb_site_demo-project>`_.
 

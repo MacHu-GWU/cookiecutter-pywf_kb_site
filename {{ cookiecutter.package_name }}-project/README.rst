@@ -23,7 +23,7 @@
 ------
 
 .. image:: https://img.shields.io/badge/Link-Docs-blue.svg
-    :target: https://{{ cookiecutter.package_name | slugify }}.{{ cookiecutter.kb_domain }}/
+    :target: https://{{ cookiecutter.kb_subdomain }}.{{ cookiecutter.kb_domain }}/
 
 .. image:: https://img.shields.io/badge/Link-Install-blue.svg
     :target: `install`_
@@ -43,10 +43,10 @@
 
 Welcome to ``{{ cookiecutter.package_name }}`` Documentation
 ==============================================================================
-.. image:: https://{{ cookiecutter.package_name | slugify }}.{{ cookiecutter.kb_domain }}/_static/{{ cookiecutter.package_name }}-logo.png
-    :target: https://{{ cookiecutter.package_name | slugify }}.{{ cookiecutter.kb_domain }}/
+.. image:: https://{{ cookiecutter.kb_subdomain }}.{{ cookiecutter.kb_domain }}/_static/{{ cookiecutter.package_name }}-logo.png
+    :target: https://{{ cookiecutter.kb_subdomain }}.{{ cookiecutter.kb_domain }}/
 
-A knowledge base site: Sphinx + furo + MyST Markdown + MyST-NB notebooks, one folder per document, documents linked by a stable random ``doc_id``, plain-text sources and ``llms.txt`` for AI agents, Pagefind search, deployed to Cloudflare Pages by GitHub Actions. The site: https://{{ cookiecutter.package_name | slugify }}.{{ cookiecutter.kb_domain }}/
+A knowledge base site: Sphinx + furo + MyST Markdown + MyST-NB notebooks, one folder per document, documents linked by a stable random ``doc_id``, plain-text sources and ``llms.txt`` for AI agents, Pagefind search, deployed to Cloudflare Pages by GitHub Actions. The site: https://{{ cookiecutter.kb_subdomain }}.{{ cookiecutter.kb_domain }}/
 
 
 .. _install:
