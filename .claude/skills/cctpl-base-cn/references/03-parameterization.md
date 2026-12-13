@@ -98,7 +98,7 @@ git 认可的每个文件, 在模板中只有三种命运:
 - no_render 的文件中, seed value **不会** 被替换. 把一个文件加入 no_render 之前, 确认它不含 seed value, 或者把其中的 seed value 声明为合法残留.
 - 新增一个 seed 文件时, 先判断它属于哪种命运. 默认是 render; 只有确实需要时才加入 exclude 或 no_render.
 - 文件和目录的 **名字** 总是会被参数化, 不受 no_render 影响.
-- **lock 文件 exclude, 不进入模板.** lock 文件中记录了 seed 自己的包名, 原样拷贝会留下错误的值, 而生成的项目第一次安装依赖时本来就要重新 lock. 生成的项目因此会 resolve 当时最新的依赖版本, 而不是 seed 测试时的版本. 所以只在 seed 中测试是不够的: 生成的项目必须在全新 resolve 的依赖上再安装并测试一次.
+- **lock 文件 exclude, 不进入模板.** lock 文件中记录了 seed 自己的包名, 原样拷贝会留下错误的值, 而生成的项目第一次安装依赖时本来就要重新 lock. 生成的项目因此会 resolve 当时最新的依赖版本, 而不是 seed 测试时的版本. 所以只在 seed 中测试是不够的: 生成的项目必须在全新 resolve 的依赖上再安装并测试一次. 本模板的 `hooks/post_gen_project.py` 在生成后运行一次 `uv lock` (`uv.lock` 因此也在 `HOOK_OUTPUTS` 中), 因为生成项目的 docs workflow 用 `uv sync --locked`, 没有 lock 文件第一次部署就会失败.
 
 
 ## Jinja Conflicts

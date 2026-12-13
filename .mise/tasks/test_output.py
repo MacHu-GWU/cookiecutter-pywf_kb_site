@@ -7,8 +7,9 @@ so a choice value that breaks packaging (e.g. an invalid license expression)
 is caught too.
 
 Uses ``INSTALL_COMMAND`` / ``TEST_COMMAND`` from ``cctpl/pair.py`` directly, never mise (06-verification.md, "Secrets").
-There is no uv.lock (it is excluded from the template), so dependencies
-resolve fresh, as they will for a new user.
+The seed's uv.lock is excluded from the template; hooks/post_gen_project.py
+locks each generated project afresh, so dependencies resolve as they will for
+a new user.
 
 Exits 1 if installation, any test, or any build fails.
 """

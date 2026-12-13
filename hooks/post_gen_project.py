@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
 
+import os
+import shutil
+import subprocess
 from pathlib import Path
 
 dir_project_root = Path.cwd()
@@ -716,3 +719,18 @@ license_mapping = {
 path_license = dir_project_root.joinpath("LICENSE.txt")
 license_content = license_mapping[license]
 path_license.write_text(license_content, encoding="utf-8")
+
+# Lock the dependencies (the seed's uv.lock is excluded from the template):
+# the docs workflow runs `uv sync --locked`, so a project pushed without
+# uv.lock fails its first deploy. Without uv or a network, warn and go on.
+uv = shutil.which("uv")
+if uv is None:
+    print("WARNING: uv not found; run `mise run inst` and commit uv.lock before the first push.")
+else:
+    # A universal lock does not depend on the interpreter, so drop a UV_PYTHON
+    # inherited from the caller (a mise env with UV_PYTHON = "python" outside
+    # mise's PATH would make uv fail to find one).
+    env = {k: v for k, v in os.environ.items() if k != "UV_PYTHON"}
+    result = subprocess.run([uv, "lock", "--quiet"], cwd=dir_project_root, env=env)
+    if result.returncode != 0:
+        print("WARNING: `uv lock` failed; run `mise run inst` and commit uv.lock before the first push.")
