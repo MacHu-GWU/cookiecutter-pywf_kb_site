@@ -53,12 +53,14 @@ class SeedValues:
     # --- knowledge base site
     kb_site_title = "KB Site Demo"
     kb_domain = "sanhe.me"  # KB_DOMAIN in mise.toml
-    kb_subdomain = "kb-demo"  # KB_SUBDOMAIN in mise.toml
-    # KB_PAGES_PROJECT in mise.toml. The seed keeps the Pages project it was
-    # first deployed to, whose name is the package name as a slug, so the
-    # parameter selects it by its mise.toml line (longest match wins over
-    # package_name_slug).
-    kb_pages_project = "cookiecutter-pywf-kb-site-demo"
+    # KB_SUBDOMAIN and KB_PAGES_PROJECT, read from the seed's mise.toml. In
+    # the seed both equal package_name_slug (the demo site is
+    # cookiecutter-pywf-kb-site-demo.sanhe.me, served by the Pages project of
+    # the same name), so their parameters match them only in context: their
+    # mise.toml lines and the site host. The longest match wins over the bare
+    # package_name_slug.
+    kb_subdomain = _mise_config["env"]["KB_SUBDOMAIN"]
+    kb_pages_project = _mise_config["env"]["KB_PAGES_PROJECT"]
     kb_docs_port = _mise_config["env"]["KB_DOCS_PORT"]  # read from the seed
 
     # --- secret token fields
@@ -191,11 +193,13 @@ PARAMETERS = [
     # can be served by the project sanhe-me-kdxl. hooks/pre_gen_project.py
     # checks them.
     #
-    # The domain and the subdomain are never matched bare: a stray "sanhe.me"
-    # or "kb-demo" elsewhere in the seed (say, a link to the author's home
-    # page) stays literal, and check-seed-values reports it as a residue
-    # instead of it being replaced silently. They are matched only in their
-    # mise.toml lines, and together as the site host (kb_site_host below).
+    # The domain and the subdomain are never matched bare. A stray "sanhe.me"
+    # elsewhere in the seed (say, a link to the author's home page) stays
+    # literal, and check-seed-values reports it as a residue instead of it
+    # being replaced silently. The subdomain must not be matched bare anyway:
+    # in the seed it is the package name as a slug, which package_name_slug
+    # owns. Both are matched only in their mise.toml lines, and together as
+    # the site host (kb_site_host below).
     Parameter(
         selector=[f'KB_DOMAIN = "{SeedValues.kb_domain}"', SeedValues.kb_domain],
         name="kb_domain",
@@ -355,13 +359,17 @@ UNIQUE_SEED_VALUES = {
     "author_email": SeedValues.author_email,
     "kb_site_title": SeedValues.kb_site_title,
     "kb_domain": SeedValues.kb_domain,
-    "kb_subdomain": SeedValues.kb_subdomain,
+    # kb_subdomain is scanned only when it differs from package_name_slug
+    # (below), which already covers it in the seed.
     "github_token_field": SeedValues.github_token_field,
     "codecov_token_field": SeedValues.codecov_token_field,
     "pypi_token_field": SeedValues.pypi_token_field,
     "cloudflare_account_id_field": SeedValues.cloudflare_account_id_field,
     "cloudflare_pages_upload_token_field": SeedValues.cloudflare_pages_upload_token_field,
 }
+
+if SeedValues.kb_subdomain != SeedValues.package_name_slug:
+    UNIQUE_SEED_VALUES["kb_subdomain"] = SeedValues.kb_subdomain
 
 _MAINTAINER_LINK = "links to the maintainer's own project, must stay literal"
 _TEMPLATE_AUTHOR = "credits the template's author, not the generated project's"
